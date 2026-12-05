@@ -3,22 +3,13 @@
 
 namespace Brother {
     void DX10Context::Init() {
-        std::cout << "[DirectX 10 Backend] Initializing ID3D10Device with modern HLSL pipeline support...\n";
+        m_DeviceInfo = GPUCapabilities::QueryForAPI(GraphicsAPI::DirectX10);
+        std::cout << "[DirectX 10 Context] STUB: nenhum dispositivo real criado.\n";
     }
-
-    void DX10Context::SetViewport(uint32_t x, uint32_t y, uint32_t width, uint32_t height) {
-        // D3D10_VIEWPORT vp; ... m_d3d10Device->RSSetViewports(1, &vp);
-    }
-
-    void DX10Context::SetClearColor(float r, float g, float b, float a) {
-        // Store clear color RGBA array
-    }
-
-    void DX10Context::Clear() {
-        // m_d3d10Device->ClearRenderTargetView(...);
-    }
-
-    void DX10Context::DrawIndexed(uint32_t count) {
-        // m_d3d10Device->DrawIndexed(count, 0, 0);
-    }
+    void DX10Context::Shutdown() {}
+    void DX10Context::SetViewport(uint32_t, uint32_t, uint32_t, uint32_t) {}
+    void DX10Context::SetClearColor(float, float, float, float) {}
+    void DX10Context::Clear() {}
+    void DX10Context::SetWireframeMode(bool) {}
+    void DX10Context::DrawIndexed(uint32_t, uint32_t) {}
 }
